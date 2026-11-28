@@ -162,6 +162,33 @@ runtimes:
     image: redis
     tag: 8.10.2-alpine
     was: redis:6.2.4-alpine
+  postgres:
+    image: postgres
+    tag: 18.6-alpine
+    note: DefectDojo labinin veritabani (resmi compose'un pinledigi surum).
+  valkey:
+    image: valkey/valkey
+    tag: 9.1.2-alpine
+    note: DefectDojo labinin redis-uyumlu kuyruk/onbellegi (resmi compose).
+
+# ---------------------------------------------------------------- Guvenlik araclari
+# DevSecOps lablarinin yeni bilesenleri. Falco ve DefectDojo lablari
+# needs-review: yazildi, lint yesil, ama canli kosulmadi.
+security:
+  falco:
+    image: falcosecurity/falco
+    tag: 0.45.2
+    note: |
+      Calisma zamani guvenlik labi. Modern eBPF suruculu, privileged
+      calisir; varsayilan kural seti yerine labin kendi rules.d'si yuklenir.
+  defectdojo_django:
+    image: defectdojo/defectdojo-django
+    tag: 3.5.300
+    note: DefectDojo uygulama imaji (uwsgi/celery/initializer rolleri).
+  defectdojo_nginx:
+    image: defectdojo/defectdojo-nginx
+    tag: 3.5.300
+    note: DefectDojo nginx on uc.
 
 # ---------------------------------------------------------------- Kendi imajlarimiz
 # Ozel yapilandirma gereken bilesenler (eklentili Jenkins, tohumlanmis Git
