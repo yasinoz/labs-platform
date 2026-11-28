@@ -172,8 +172,8 @@ runtimes:
     note: DefectDojo labinin redis-uyumlu kuyruk/onbellegi (resmi compose).
 
 # ---------------------------------------------------------------- Guvenlik araclari
-# DevSecOps lablarinin yeni bilesenleri. Falco ve DefectDojo lablari
-# needs-review: yazildi, lint yesil, ama canli kosulmadi.
+# DevSecOps lablarinin yeni bilesenleri. Falco ve DefectDojo canli
+# kosuldu (updated): her ikisi de uctan uca dogrulandi.
 security:
   falco:
     image: falcosecurity/falco
